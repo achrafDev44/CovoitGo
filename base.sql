@@ -10,32 +10,33 @@ CREATE TABLE users (
 );
 
 CREATE TABLE trips (
-    trips_id INT PRIMARY KEY AUTO_INCREMENT,
+    id INT PRIMARY KEY AUTO_INCREMENT,
     ville_depart VARCHAR(50)  NOT NULL,
     ville_arrivee VARCHAR(50)  NOT NULL,
     trip_date DATE NOT NULL,
     trip_time  TIME NOT NULL,
     seats_available  INT NOT NULL,
     user_id INT NOT NULL,
+    price DECIMAL(8,2) NOT NULL DEFAULT 0.00,
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
 CREATE TABLE reservations (
-	reservations_id INT PRIMARY KEY AUTO_INCREMENT,
-	users_id INT NOT NULL,
-	trips_id INT NOT NULL,
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	user_id INT NOT NULL,
+	trip_id INT NOT NULL,
 	status  ENUM ('pending','cancelled','confirmed') NOT NULL,
 	seats_booked INT NOT NULL,
-    FOREIGN KEY (users_id) REFERENCES users(id),
-    FOREIGN KEY (trips_id) REFERENCES trips(trips_id)	
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (trip_id) REFERENCES trips(trips_id)	
 );
 
 CREATE TABLE reviews (
-	reviews_id INT PRIMARY KEY AUTO_INCREMENT,
-	users_id INT NOT NULL,
-	trips_id INT NOT NULL,
+	id INT PRIMARY KEY AUTO_INCREMENT,
+	user_id INT NOT NULL,
+	trip_id INT NOT NULL,
 	rating INT  NULL,
     comment TEXT,
-    FOREIGN KEY (users_id) REFERENCES users(id),
-    FOREIGN KEY (trips_id) REFERENCES trips(trips_id)
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (trip_id) REFERENCES trips(trips_id)
 )
