@@ -28,7 +28,7 @@ CREATE TABLE reservations (
 	status  ENUM ('pending','cancelled','confirmed') NOT NULL,
 	seats_booked INT NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (trip_id) REFERENCES trips(trips_id)	
+    FOREIGN KEY (trip_id) REFERENCES trips(id)	
 );
 
 CREATE TABLE reviews (
@@ -38,5 +38,28 @@ CREATE TABLE reviews (
 	rating INT  NULL,
     comment TEXT,
     FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (trip_id) REFERENCES trips(trips_id)
-)
+    FOREIGN KEY (trip_id) REFERENCES trips(id)
+);
+
+-- Données de test 
+INSERT INTO users(name,email,phone,password)
+VALUES
+('diyaa','diyaa@gmail.com','0612345678','test1'),
+('abdo','abdo@gmail.com','0634768732','test2'),
+('amine','amine@gmail.com','0680612942','test3'),
+('younes','younes@gmail.com','0698765432','test4'),
+('alaa','alaa@gmail.com','0617965429','test5');
+
+-- ajouter trajet
+INSERT INTO trips(ville_depart,ville_arrivee,trip_date,trip_time,seats_available,user_id,price)
+VALUES
+('marrakech','casablanca','2027-01-05','08:00:00',3,1,120.00),
+('rabat','tanger','2027-01-06','09:30:00',2,2,90.00),
+('agadir','marrakech','2027-01-07','07:00:00',3,3,100.00),
+('fes','rabat','2027-01-08','10:00:00',4,4,110.00),
+('casablanca','agdir','2027-01-09','06:30:00',2,5,150.00);
+
+SELECT trips.id,trips.ville_depart,trips.ville_arrivee,trips.trip_date,trips.price,users.name AS conducteur
+FROM trips
+INNER JOIN users
+ON trips.user_id=users.id;
