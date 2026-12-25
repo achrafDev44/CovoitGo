@@ -95,3 +95,16 @@ GROUP BY trip_id;
 UPDATE trips
 SET price = 130
 WHERE id = 1;
+
+-- ajouter 3 avis de test
+INSERT INTO reviews(user_id,trip_id,rating,comment)
+VALUES
+(2,1,5,'excellent trajet'),
+(3,1,4,'Conducteur ponctuel'),
+(5,4,5,'tres bone experience');
+
+-- supprimer un avis avec DELETE
+DELETE FROM reviews
+WHERE id =3;
+
+
