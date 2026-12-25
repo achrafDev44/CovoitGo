@@ -70,4 +70,23 @@ SELECT users.name AS conducteur, COUNT(trips.id) AS nombre_trajets
 FROM users
 INNER JOIN trips
 ON trips.user_id=users.id
-GROUP BY users.id,users.name;
+GROUP BY users.id,users.name
+ORDER BY nombre_trajets DESC;
+
+
+-- insérer les réservations
+INSERT INTO reservations(user_id,trip_id,status,seats_booked)
+VALUES
+(2,1,'confirmed',2),
+(3,1,'confirmed',1),
+(1,2,'confirmed',1),
+(4,2,'pending',1),
+(3,3,'confirmed',2),
+(5,4,'confirmed',1),
+(2,4,'pending',2),
+(1,5,'confirmed',2);
+
+--  calculer le nombre total de places réservées pour chaque trajet avec SUM()
+SELECT trip_id,SUM(seats_booked) AS total_places_reservees
+FROM reservations
+GROUP BY trip_id;
