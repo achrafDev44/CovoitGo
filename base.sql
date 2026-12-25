@@ -90,3 +90,8 @@ VALUES
 SELECT trip_id,SUM(seats_booked) AS total_places_reservees
 FROM reservations
 GROUP BY trip_id;
+
+-- modifier l prix 
+UPDATE trips
+SET price = 130
+WHERE id = 1;
