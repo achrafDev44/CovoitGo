@@ -63,3 +63,11 @@ SELECT trips.id,trips.ville_depart,trips.ville_arrivee,trips.trip_date,trips.pri
 FROM trips
 INNER JOIN users
 ON trips.user_id=users.id;
+
+
+-- compter le nombre de trajets publies par chaque conducteur
+SELECT users.name AS conducteur, COUNT(trips.id) AS nombre_trajets
+FROM users
+INNER JOIN trips
+ON trips.user_id=users.id
+GROUP BY users.id,users.name;
