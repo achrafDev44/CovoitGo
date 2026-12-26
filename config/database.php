@@ -15,7 +15,7 @@ try {
     
     $conn->set_charset("utf8mb4");
 } catch(mysqli_sql_exception $e) {
-    die("erreur de connxion : " . $e->getMessagee());
+    die("erreur de connexion : " . $e->getMessage());
 }
 
 ?>

@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = $_POST['email'];
     $phone = $_POST['phone'];
     $password = $_POST['password'];
-}
+
 // Vérifier si un champ est vide
 if (empty($name) || empty($email) || empty($phone) || empty($password)) {
 
@@ -52,6 +52,7 @@ if (empty($name) || empty($email) || empty($phone) || empty($password)) {
     }
 
     }
+}
 
 ?>
 <!DOCTYPE html>
