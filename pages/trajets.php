@@ -237,29 +237,4 @@ $result = $stmt->get_result();
 
 </body>
 </html>  
-
-<?php if ($result->num_rows >0): ?>
-    <div class="row g-4">
-        <?php while ($trip = $result->fetch_assoc()): ?>
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 ">
-                    <div class="card-body">
-                        <!--afficher les villes du trajets -->
-                        <h4>
-                            <?= htmlspecialchars($trip['ville_depart']) ?>
-                            ->
-                            <?= htmlspecialchars($trip['ville_arrivee']) ?>
-                        </h4>
-                        <!--afficher le prix-->
-                        <p class="text-primary fw-bold">
-                            <?= htmlspecialchars($trip['price']) ?> DH
-                        </p>
-                    </div>
-                </div>
-            </div>
-        <?php endwhile; ?>    
-    </div>
-<?php else: ?>
-        <p class="text-center">Aucun trajet</p>
-
-<?php endif; ?>   
+  
