@@ -1,4 +1,34 @@
+<?php
 
+// Connexion à la base de données
+require_once '../config/database.php';
+
+if ($_SERVER['REQUEST_METHOD']=='POST') {
+    $email=$_POST['email'];
+    $password=$_POST['password'];
+    // Rechercher l'utilisateur avec son email
+    $sql = "SELECT * FROM users WHERE email = ?";
+
+    $stmt = $conn->prepare($sql);
+
+    $stmt->bind_param("s", $email);
+
+    $stmt->execute();
+    // Récupérer le résultat
+    $result = $stmt->get_result();
+    // Vérifier si l'utilisateur existe
+    if ($result->num_rows > 0) {
+
+        echo "Utilisateur trouvé ";
+
+    } else {
+
+        echo "Email incorrect.";
+
+    }
+}
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
