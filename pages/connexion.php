@@ -1,5 +1,6 @@
 <?php
-
+//démarrer la session php
+session_start();
 // Connexion à la base de données
 require_once '../config/database.php';
 
@@ -18,8 +19,21 @@ if ($_SERVER['REQUEST_METHOD']=='POST') {
     $result = $stmt->get_result();
     // Vérifier si l'utilisateur existe
     if ($result->num_rows > 0) {
+        // Récupérer les informations de l'utilisateur
+        $user = $result->fetch_assoc();
 
-        echo "Utilisateur trouvé ";
+        // Vérifier le mot de passe
+        if (password_verify($password, $user['password'])) {
+            // Enregistrer l'identifiant de l'utilisateur dans la session
+            $_SESSION['user_id'] = $user['id'];
+            
+            echo "Connexion réussie !";
+
+        } else {
+
+            echo "Mot de passe incorrect.";
+
+        }
 
     } else {
 
