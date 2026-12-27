@@ -147,6 +147,26 @@ $result = $stmt->get_result();
 
 <body>
 
+   <nav class="navbar navbar-expand-lg navbar-light bg-light px-4">
+
+        <a href="../assets/index.html" class="navbar-brand">
+            <strong>CovoitGo</strong>
+        </a>
+
+        <div class="navbar-nav ms-auto">
+
+            <a href="../assets/index.html" class="nav-link">Accueil</a>
+
+            <a href="trajets.php" class="nav-link">Trajets</a>
+
+            <a href="ajouter-trajet.php" class="nav-link">Publier un trajet</a>
+
+            <a href="connexion.php" class="nav-link">Connexion</a>
+
+        </div>
+
+    </nav> 
+
     <div class="container py-5">
 
         <h1 class="text-center mb-5">Liste des trajets</h1>
