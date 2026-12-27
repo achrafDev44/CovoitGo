@@ -70,8 +70,30 @@ $result = $stmt->get_result();
     <meta charset="UTF-8">
     <title>Réservations reçues - CovoitGo</title>
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+
+    <!-- Navbar CovoitGo -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light px-4">
+
+        <a href="../assets/index.html" class="navbar-brand">
+            <strong>CovoitGo</strong>
+        </a>
+
+        <div class="navbar-nav ms-auto">
+
+            <a href="../assets/index.html" class="nav-link">Accueil</a>
+
+            <a href="trajets.php" class="nav-link">Trajets</a>
+
+            <a href="ajouter-trajet.php" class="nav-link">Publier un trajet</a>
+
+            <a href="connexion.php" class="nav-link">Connexion</a>
+
+        </div>
+
+    </nav>
 
     <div class="container mt-5">
 
